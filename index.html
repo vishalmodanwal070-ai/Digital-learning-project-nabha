@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-translate="EduConnect - Digital Learning Platform (SIH Enhanced)">EduConnect - Digital Learning Platform (SIH Enhanced)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom styles for a professional look */
+        .hero-bg {
+            background-image: linear-gradient(to right, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.3)), url('https://images.unsplash.com/photo-1542831371-29b0f74f9d13?auto=format&fit=crop&q=80&w=2070&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');
+            background-size: cover;
+            background-position: center;
+        }
+        /* High Contrast Mode Definition */
+        .high-contrast {
+            background-color: #000 !important; /* Pure black background */
+            color: #FFFF00 !important; /* Bright yellow/white text for contrast */
+        }
+        .high-contrast * {
+             /* Ensures all text/elements inherit the color */
+            color: #FFFF00 !important;
+            border-color: #FFFF00 !important;
+        }
+        .high-contrast .bg-white, .high-contrast .bg-indigo-50 {
+            /* Makes modules stand out sharply */
+            background-color: #000 !important; 
+            border: 2px solid #FFFF00 !important;
+        }
+        .high-contrast .shadow-md, .high-contrast .shadow-xl {
+            /* Removes distracting shadows in high contrast */
+            box-shadow: none !important;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4 md:justify-start md:space-x-10">
+                <div class="flex justify-start lg:w-0 lg:flex-1">
+                    <a href="index.html" class="text-2xl font-bold text-indigo-600" data-translate="EduConnect">EduConnect</a>
+                </div>
+
+                <nav id="desktop-menu" class="hidden md:flex space-x-10">
+                    <a href="index.html" class="text-base font-medium text-gray-500 hover:text-indigo-600" data-translate="Home">Home</a>
+                    <a href="course.html" class="text-base font-medium text-gray-500 hover:text-indigo-600" data-translate="Courses">Courses</a>
+                    <a href="about.html" class="text-base font-medium text-gray-500 hover:text-indigo-600" data-translate="About Us">About Us</a>
+                    <a href="resources.html" class="text-base font-medium text-gray-500 hover:text-indigo-600" data-translate="Resources">Resources</a>
+                    <a href="#contact" class="text-base font-medium text-gray-500 hover:text-indigo-600" data-translate="Contact">Contact</a>
+                </nav>
+
+                <div class="-mr-2 -my-2 md:hidden">
+                    <button type="button" id="menu-button" class="bg-white rounded-md p-2 inline-flex items-center justify-center text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-indigo-500" aria-expanded="false">
+                        <span class="sr-only" data-translate="Open menu">Open menu</span>
+                        <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="hidden md:flex items-center justify-end md:flex-1 lg:w-0">
+                    <button id="lang-toggle" class="whitespace-nowrap text-base font-medium text-gray-500 hover:text-indigo-600 mr-4 p-2 rounded-md border border-gray-300 hover:border-indigo-600">
+                        🌐 English
+                    </button>
+
+                    <a href="login.html" class="whitespace-nowrap text-base font-medium text-gray-500 hover:text-indigo-600 mr-4" data-translate="Login">Login</a>
+                    <a href="courses.html" class="ml-4 whitespace-nowrap inline-flex items-center justify-center px-4 py-2 border border-transparent rounded-md shadow-sm text-base font-medium text-white bg-indigo-600 hover:bg-indigo-700" data-translate="Enroll Now">
+                        Enroll Now
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="absolute top-0 inset-x-0 p-2 transition transform origin-top-right md:hidden hidden">
+            <div class="rounded-lg shadow-lg ring-1 ring-black ring-opacity-5 bg-white divide-y-2 divide-gray-50">
+                <div class="pt-5 pb-6 px-5">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <a href="index.html" class="text-2xl font-bold text-indigo-600" data-translate="EduConnect">EduConnect</a>
+                        </div>
+                        <div class="-mr-2">
+                            <button type="button" id="close-menu-button" class="bg-white rounded-md p-2 inline-flex items-center justify-center text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-indigo-500">
+                                <span class="sr-only" data-translate="Close menu">Close menu</span>
+                                <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="mt-6">
+                        <nav class="grid gap-y-8">
+                            <a href="index.html" class="text-base font-medium text-gray-900 hover:text-indigo-700" data-translate="Home">Home</a>
+                            <a href="courses.html" class="text-base font-medium text-gray-900 hover:text-indigo-700" data-translate="Courses">Courses</a>
+                            <a href="about.html" class="text-base font-medium text-gray-900 hover:text-indigo-700" data-translate="About Us">About Us</a>
+                            <a href="resources.html" class="text-base font-medium text-gray-900 hover:text-indigo-700" data-translate="Resources">Resources</a>
+                            <a href="#contact" class="text-base font-medium text-gray-900 hover:text-indigo-700" data-translate="Contact">Contact</a>
+                        </nav>
+                    </div>
+                </div>
+                <div class="py-6 px-5 space-y-6">
+                    <div>
+                        <a href="courses.html" class="w-full flex items-center justify-center px-4 py-2 border border-transparent rounded-md shadow-sm text-base font-medium text-white bg-indigo-600 hover:bg-indigo-700" data-translate="Enroll Now">
+                            Enroll Now
+                        </a>
+                    </div>
+                    <p class="mt-6 text-center text-base font-medium text-gray-500">
+                        <span data-translate="Existing user?">Existing user?</span>
+                        <a href="login.html" class="text-indigo-600 hover:text-indigo-500" data-translate="Login">
+                            Login
+                        </a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+<div class="fixed bottom-4 right-4 z-50">
+    <button id="contrast-toggle" class="p-3 bg-gray-900 text-white rounded-full shadow-lg hover:bg-indigo-700 transition duration-300" title="Toggle High Contrast Mode">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+        </svg>
+    </button>
+</div>
+    <section class="hero-bg h-96 flex items-center text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="text-5xl font-extrabold tracking-tight sm:text-6xl lg:text-7xl" data-translate="Digital Learning for Every Student">
+                Digital Learning for Every Student
+            </h1>
+            <p class="mt-4 max-w-2xl mx-auto text-xl text-indigo-100" data-translate="Empowering rural students with accessible, high-quality educational resources.">
+                Empowering rural students with accessible, high-quality educational resources.
+            </p>
+            <div class="mt-8">
+                <a href="courses.html" class="inline-flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-md text-indigo-600 bg-white hover:bg-indigo-50 shadow-lg" data-translate="Start Your Journey Today">
+                    Start Your Journey Today
+                </a>
+            </div>
+        </div>
+    </section>
+
+    
+
+    <section id="contact" class="py-16">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 bg-white p-8 rounded-lg shadow-xl">
+            <h2 class="text-3xl font-extrabold text-center text-gray-900 mb-8" data-translate="Get In Touch">Get In Touch</h2>
+            
+            <form action="https://formspree.io/f/YOUR_FORMSPREE_HASH" method="POST" class="space-y-6">
+                <div>
+                    <label for="name" class="block text-sm font-medium text-gray-700" data-translate="Full Name">Full Name</label>
+                    <input type="text" name="name" id="name" required 
+                            class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+                </div>
+                <div>
+                    <label for="email" class="block text-sm font-medium text-gray-700" data-translate="Email Address">Email Address</label>
+                    <input type="email" name="email" id="email" required 
+                            class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+                </div>
+                <div>
+                    <label for="message" class="block text-sm font-medium text-gray-700" data-translate="Message">Message</label>
+                    <textarea id="message" name="message" rows="4" required 
+                                 class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"></textarea>
+                </div>
+                <div>
+                    <button type="submit" class="w-full flex justify-center py-3 px-4 border border-transparent rounded-md shadow-sm text-lg font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500" data-translate="Send Message">
+                        Send Message
+                    </button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <footer class="bg-gray-800 text-white mt-12">
+        <div class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-lg font-semibold mb-4 text-indigo-400" data-translate="EduConnect">EduConnect</h3>
+                    <p class="text-sm text-gray-400" data-translate="Empowering the next generation through digital education.">Empowering the next generation through digital education.</p>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4" data-translate="Quick Links">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="about.html" class="text-sm text-gray-400 hover:text-indigo-400" data-translate="About Us">About Us</a></li>
+                        <li><a href="courses.html" class="text-sm text-gray-400 hover:text-indigo-400" data-translate="All Courses">All Courses</a></li>
+                        <li><a href="about.html#impact" class="text-sm text-gray-400 hover:text-indigo-400" data-translate="Our Impact">Our Impact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4" data-translate="Support">Support</h3>
+                    <ul class="space-y-2">
+                        <li><a href="faq.html" class="text-sm text-gray-400 hover:text-indigo-400" data-translate="FAQ">FAQ</a></li>
+                        <li><a href="privacy.html" class="text-sm text-gray-400 hover:text-indigo-400" data-translate="Privacy Policy">Privacy Policy</a></li>
+                        <li><a href="terms.html" class="text-sm text-gray-400 hover:text-indigo-400" data-translate="Terms of Use">Terms of Use</a></li>
+                    </ul>
+                </div>
+                 <div>
+                    <h3 class="text-lg font-semibold mb-4" data-translate="Contact">Contact</h3>
+                    <p class="text-sm text-gray-400">Email: info@educonnect.org</p>
+                    <p class="text-sm text-gray-400" data-translate="Phone:">Phone:</p>
+                </div>
+            </div>
+            
+            <div class="mt-8 pt-8 border-t border-gray-700 text-center">
+                <p class="text-sm text-gray-400" data-translate="&copy; 2025 EduConnect Nabha. All rights reserved.">&copy; 2025 EduConnect Nabha. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Existing Mobile Menu Script
+        const menuButton = document.getElementById('menu-button');
+        const closeMenuButton = document.getElementById('close-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        function toggleMenu() {
+            mobileMenu.classList.toggle('hidden');
+        }
+
+        menuButton.addEventListener('click', toggleMenu);
+        closeMenuButton.addEventListener('click', toggleMenu);
+        
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+        
+        // High Contrast Mode Toggle Script (already present and functional)
+        const contrastToggle = document.getElementById('contrast-toggle');
+        const body = document.body;
+
+        contrastToggle.addEventListener('click', () => {
+            body.classList.toggle('high-contrast');
+            if (body.classList.contains('high-contrast')) {
+                localStorage.setItem('contrastMode', 'true');
+            } else {
+                localStorage.removeItem('contrastMode');
+            }
+        });
+
+        if (localStorage.getItem('contrastMode') === 'true') {
+            body.classList.add('high-contrast');
+        }
+        
+        // Accordion / FAQ Toggle Script (already present and functional)
+        document.querySelectorAll('.faq-toggle').forEach(button => {
+            button.addEventListener('click', () => {
+                const content = button.nextElementSibling;
+                const icon = button.querySelector('.faq-icon');
+
+                content.classList.toggle('hidden');
+                icon.textContent = content.classList.contains('hidden') ? '+' : '–';
+
+                document.querySelectorAll('.faq-content').forEach(otherContent => {
+                    if (otherContent !== content && !otherContent.classList.contains('hidden')) {
+                        otherContent.classList.add('hidden');
+                        otherContent.previousElementSibling.querySelector('.faq-icon').textContent = '+';
+                    }
+                });
+            });
+        });
+        
+        // ==========================================================
+        // NEW LANGUAGE TRANSLATION SCRIPT
+        // ==========================================================
+
+        const translations = {
+            'English': {
+                'EduConnect': 'EduConnect',
+                'Home': 'Home',
+                'Courses': 'Courses',
+                'About Us': 'About Us',
+                'Resources': 'Resources',
+                'Contact': 'Contact',
+                'Login': 'Login',
+                'Enroll Now': 'Enroll Now',
+                'Existing user?': 'Existing user?',
+                'Digital Learning for Every Student': 'Digital Learning for Every Student',
+                'Empowering rural students with accessible, high-quality educational resources.': 'Empowering rural students with accessible, high-quality educational resources.',
+                'Start Your Journey Today': 'Start Your Journey Today',
+                'Get In Touch': 'Get In Touch',
+                'Full Name': 'Full Name',
+                'Email Address': 'Email Address',
+                'Message': 'Message',
+                'Send Message': 'Send Message',
+                'Quick Links': 'Quick Links',
+                'All Courses': 'All Courses',
+                'Our Impact': 'Our Impact',
+                'Support': 'Support',
+                'FAQ': 'FAQ',
+                'Privacy Policy': 'Privacy Policy',
+                'Terms of Use': 'Terms of Use',
+                'Phone:': 'Phone: (123) 456-7890',
+                'EduConnect - Digital Learning Platform (SIH Enhanced)': 'EduConnect - Digital Learning Platform (SIH Enhanced)',
+                'Empowering the next generation through digital education.': 'Empowering the next generation through digital education.',
+                '&copy; 2025 EduConnect Nabha. All rights reserved.': '&copy; 2025 EduConnect Nabha. All rights reserved.',
+                'Open menu': 'Open menu',
+                'Close menu': 'Close menu'
+            },
+            'Hindi': {
+                'EduConnect': 'एडूकनेक्ट',
+                'Home': 'होम',
+                'Courses': 'पाठ्यक्रम',
+                'About Us': 'हमारे बारे में',
+                'Resources': 'संसाधन',
+                'Contact': 'संपर्क',
+                'Login': 'लॉग इन',
+                'Enroll Now': 'अभी नामांकन करें',
+                'Existing user?': 'मौजूदा उपयोगकर्ता?',
+                'Digital Learning for Every Student': 'हर छात्र के लिए डिजिटल शिक्षा',
+                'Empowering rural students with accessible, high-quality educational resources.': 'ग्रामीण छात्रों को सुलभ, उच्च गुणवत्ता वाले शैक्षिक संसाधनों के साथ सशक्त बनाना।',
+                'Start Your Journey Today': 'आज ही अपनी यात्रा शुरू करें',
+                'Get In Touch': 'संपर्क करें',
+                'Full Name': 'पूरा नाम',
+                'Email Address': 'ईमेल पता',
+                'Message': 'संदेश',
+                'Send Message': 'संदेश भेजें',
+                'Quick Links': 'त्वरित लिंक',
+                'All Courses': 'सभी पाठ्यक्रम',
+                'Our Impact': 'हमारा प्रभाव',
+                'Support': 'समर्थन',
+                'FAQ': 'अक्सर पूछे जाने वाले प्रश्न',
+                'Privacy Policy': 'गोपनीयता नीति',
+                'Terms of Use': 'उपयोग की शर्तें',
+                'Phone:': 'फ़ोन: (123) 456-7890',
+                'EduConnect - Digital Learning Platform (SIH Enhanced)': 'एडूकनेक्ट - डिजिटल शिक्षण मंच (SIH उन्नत)',
+                'Empowering the next generation through digital education.': 'डिजिटल शिक्षा के माध्यम से अगली पीढ़ी को सशक्त बनाना।',
+                '&copy; 2025 EduConnect Nabha. All rights reserved.': '© 2025 एडूकनेक्ट नाभा। सर्वाधिकार सुरक्षित।',
+                'Open menu': 'मेनू खोलें',
+                'Close menu': 'मेनू बंद करें'
+            },
+            'Punjabi': {
+                'EduConnect': 'ਐਡੂਕਨੈਕਟ',
+                'Home': 'ਹੋਮ',
+                'Courses': 'ਕੋਰਸ',
+                'About Us': 'ਸਾਡੇ ਬਾਰੇ',
+                'Resources': 'ਸਰੋਤ',
+                'Contact': 'ਸੰਪਰਕ',
+                'Login': 'ਲਾਗਇਨ',
+                'Enroll Now': 'ਹੁਣੇ ਦਾਖਲਾ ਲਓ',
+                'Existing user?': 'ਮੌਜੂਦਾ ਉਪਭੋਗਤਾ?',
+                'Digital Learning for Every Student': 'ਹਰ ਵਿਦਿਆਰਥੀ ਲਈ ਡਿਜੀਟਲ ਸਿੱਖਿਆ',
+                'Empowering rural students with accessible, high-quality educational resources.': 'ਪੇਂਡੂ ਵਿਦਿਆਰਥੀਆਂ ਨੂੰ ਪਹੁੰਚਯੋਗ, ਉੱਚ-ਗੁਣਵੱਤਾ ਵਾਲੇ ਵਿੱਦਿਅਕ ਸਰੋਤਾਂ ਨਾਲ ਸ਼ਕਤੀਕਰਨ।',
+                'Start Your Journey Today': 'ਅੱਜ ਹੀ ਆਪਣੀ ਯਾਤਰਾ ਸ਼ੁਰੂ ਕਰੋ',
+                'Get In Touch': 'ਸੰਪਰਕ ਕਰੋ',
+                'Full Name': 'ਪੂਰਾ ਨਾਮ',
+                'Email Address': 'ਈਮੇਲ ਪਤਾ',
+                'Message': 'ਸੁਨੇਹਾ',
+                'Send Message': 'ਸੁਨੇਹਾ ਭੇਜੋ',
+                'Quick Links': 'ਤੇਜ਼ ਲਿੰਕ',
+                'All Courses': 'ਸਾਰੇ ਕੋਰਸ',
+                'Our Impact': 'ਸਾਡਾ ਪ੍ਰਭਾਵ',
+                'Support': 'ਸਹਿਯੋਗ',
+                'FAQ': 'ਅਕਸਰ ਪੁੱਛੇ ਜਾਂਦੇ ਸਵਾਲ',
+                'Privacy Policy': 'ਪਰਦੇਦਾਰੀ ਨੀਤੀ',
+                'Terms of Use': 'ਵਰਤੋਂ ਦੀਆਂ ਸ਼ਰਤਾਂ',
+                'Phone:': 'ਫ਼ੋਨ: (123) 456-7890',
+                'EduConnect - Digital Learning Platform (SIH Enhanced)': 'ਐਡੂਕਨੈਕਟ - ਡਿਜੀਟਲ ਸਿੱਖਿਆ ਪਲੇਟਫਾਰਮ (SIH ਵਧਾਇਆ ਗਿਆ)',
+                'Empowering the next generation through digital education.': 'ਡਿਜੀਟਲ ਸਿੱਖਿਆ ਰਾਹੀਂ ਅਗਲੀ ਪੀੜ੍ਹੀ ਨੂੰ ਸ਼ਕਤੀਕਰਨ।',
+                '&copy; 2025 EduConnect Nabha. All rights reserved.': '© 2025 ਐਡੂਕਨੈਕਟ ਨਾਭਾ। ਸਾਰੇ ਅਧਿਕਾਰ ਰਾਖਵੇਂ ਹਨ।',
+                'Open menu': 'ਮੇਨੂ ਖੋਲ੍ਹੋ',
+                'Close menu': 'ਮੇਨੂ ਬੰਦ ਕਰੋ'
+            }
+        };
+
+        let currentLang = 'English'; // Default language
+        const langToggle = document.getElementById('lang-toggle');
+
+        function updateContent(lang) {
+            const dictionary = translations[lang];
+            
+            // 1. Update text content for all elements with data-translate attribute
+            document.querySelectorAll('[data-translate]').forEach(element => {
+                const key = element.getAttribute('data-translate');
+                if (dictionary[key]) {
+                    // Update text content
+                    element.textContent = dictionary[key];
+                    
+                    // Special case for title attribute
+                    if (element.tagName === 'TITLE') {
+                        document.title = dictionary[key];
+                    }
+                }
+            });
+            
+            // 2. Update the button text itself
+            langToggle.textContent = '🌐 ' + lang;
+
+            // 3. Cycle the next language on click
+            if (lang === 'English') {
+                langToggle.setAttribute('data-next-lang', 'Hindi');
+            } else if (lang === 'Hindi') {
+                langToggle.setAttribute('data-next-lang', 'Punjabi');
+            } else {
+                langToggle.setAttribute('data-next-lang', 'English');
+            }
+        }
+
+        langToggle.addEventListener('click', () => {
+            const nextLang = langToggle.getAttribute('data-next-lang') || 'Hindi'; // Start with Hindi if attribute not set
+            currentLang = nextLang;
+            updateContent(currentLang);
+            localStorage.setItem('siteLang', currentLang); // Save preference
+        });
+
+        // Load language preference on page load
+        const savedLang = localStorage.getItem('siteLang');
+        if (savedLang && translations[savedLang]) {
+            currentLang = savedLang;
+        }
+        updateContent(currentLang); // Initial content update on load
+
+    </script>
+
+</body>
+</html>
